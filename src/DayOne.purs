@@ -15,7 +15,7 @@ import Utils (splitStringAtNewlines)
 
 newtype ListError = ListError String
 
-instance listErrorShowInstance :: Show ListError where
+instance Show ListError where
   show (ListError s) = s  
 
 reduceFunction :: Int -> Char -> Int -> Either ListError Int
@@ -30,14 +30,14 @@ breakValue s = do
   number <- fromString result.after
   pure (Tuple char number)
 
-r :: Int -> String -> Either ListError Int
-r n s =
+foldLine :: Int -> String -> Either ListError Int
+foldLine n s =
   case (breakValue s) of
     Just (Tuple character number) -> reduceFunction n character number
     Nothing -> Left (ListError "No way")
 
 calculateValueFromList :: List String -> Either ListError Int
-calculateValueFromList l = foldM r 0 l
+calculateValueFromList l = foldM foldLine 0 l
 
 solveDayOne :: String -> Either ListError Int
 solveDayOne s = calculateValueFromList (splitStringAtNewlines s)
